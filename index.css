@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root,
+[data-theme="morning"] {
+  --bg: #f4f1ea;
+  --bg-soft: #eae4d9;
+  --bg-card: #faf8f4;
+  --bg-deep: #181614;
+  --ink: #1c1b19;
+  --ink-soft: #3a382f;
+  --muted: #6e685f;
+  --line: rgba(28, 27, 25, 0.12);
+  --line-strong: rgba(28, 27, 25, 0.22);
+  --accent: #b85d3b;
+  --accent-deep: #9a4a2e;
+  --accent-soft: rgba(184, 93, 59, 0.1);
+  --moss: #4a5546;
+  --moss-soft: rgba(74, 85, 70, 0.12);
+  --glass: rgba(244, 241, 234, 0.72);
+  --glass-border: rgba(28, 27, 25, 0.12);
+  --spot: rgba(184, 93, 59, 0.08);
+  --shadow: 0 24px 60px -24px rgba(28, 27, 25, 0.25);
+  --hero-glow: radial-gradient(1200px 600px at 70% 10%, rgba(184, 93, 59, 0.08), transparent 60%);
+}
+
+[data-theme="sunset"] {
+  --bg: #ede0d4;
+  --bg-soft: #e4d0bd;
+  --bg-card: #f4e9dc;
+  --bg-deep: #1e1712;
+  --ink: #2a1e16;
+  --ink-soft: #453227;
+  --muted: #7d6a5c;
+  --line: rgba(42, 30, 22, 0.14);
+  --line-strong: rgba(42, 30, 22, 0.28);
+  --accent: #a64b2a;
+  --accent-deep: #86391f;
+  --accent-soft: rgba(166, 75, 42, 0.14);
+  --moss: #4d5a43;
+  --moss-soft: rgba(77, 90, 67, 0.14);
+  --glass: rgba(237, 224, 212, 0.75);
+  --glass-border: rgba(42, 30, 22, 0.14);
+  --spot: rgba(166, 75, 42, 0.14);
+  --shadow: 0 24px 70px -20px rgba(166, 75, 42, 0.35);
+  --hero-glow: radial-gradient(1200px 700px at 70% 0%, rgba(255, 166, 88, 0.28), transparent 62%),
+    radial-gradient(800px 500px at 20% 90%, rgba(166, 75, 42, 0.16), transparent 60%);
+}
+
+[data-theme="night"] {
+  --bg: #141311;
+  --bg-soft: #1e1c18;
+  --bg-card: #1d1b17;
+  --bg-deep: #0c0b0a;
+  --ink: #efece6;
+  --ink-soft: #d6d0c4;
+  --muted: #a39e92;
+  --line: rgba(239, 236, 230, 0.12);
+  --line-strong: rgba(239, 236, 230, 0.24);
+  --accent: #d08a63;
+  --accent-deep: #b86f4a;
+  --accent-soft: rgba(208, 138, 99, 0.14);
+  --moss: #8ba083;
+  --moss-soft: rgba(139, 160, 131, 0.16);
+  --glass: rgba(20, 19, 17, 0.66);
+  --glass-border: rgba(239, 236, 230, 0.14);
+  --spot: radial-gradient(600px 400px at 50% 0%, rgba(255, 230, 190, 0.12), transparent 70%);
+  --shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+  --hero-glow: radial-gradient(1000px 600px at 60% 0%, rgba(255, 214, 160, 0.1), transparent 60%),
+    radial-gradient(700px 500px at 85% 80%, rgba(208, 138, 99, 0.1), transparent 60%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1), color 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
+}
+
+.theme-anim,
+.theme-anim body,
+.theme-anim * {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 0.9s !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.img-grade {
+  filter: contrast(0.98) saturate(0.92);
+}
+[data-theme="sunset"] .img-grade {
+  filter: contrast(0.99) saturate(1.02) sepia(0.08) brightness(1.01);
+}
+[data-theme="night"] .img-grade {
+  filter: contrast(1.02) saturate(0.84) brightness(0.9);
+}
+
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -8%;
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0.04;
+  will-change: transform;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  animation: grain-shift 8s steps(6) infinite;
+}
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1.5%, 1%); }
+  40% { transform: translate(1%, -1.5%); }
+  60% { transform: translate(-1%, 1.5%); }
+  80% { transform: translate(1.5%, -1%); }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-x 46s linear infinite;
+  will-change: transform;
+}
+
+/* skip rendering off-screen catalog cards entirely */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 540px;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hotspot-ping {
+  0% { transform: scale(1); opacity: 0.9; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes scroll-line {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.animate-scroll-line {
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+.display-italic {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.vertical-rl {
+  writing-mode: vertical-rl;
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+input, select, textarea {
+  color-scheme: light;
+}
+[data-theme="night"] input,
+[data-theme="night"] select,
+[data-theme="night"] textarea {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .grain::after,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
